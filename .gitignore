@@ -1,0 +1,28 @@
+# Build outputs
+build/
+bin/
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+
+# Office temporary lock files
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large generated datasets (keep small sample in data/)
+data/*.bin
+data/large_*
+!data/sample_small.pgm
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
