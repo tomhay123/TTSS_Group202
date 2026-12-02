@@ -26,3 +26,4 @@ data/large_*
 Thumbs.db
 .vscode/
 .idea/
+*.docx
