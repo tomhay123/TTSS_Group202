@@ -1,0 +1,14 @@
+====================================================
+MOI TRUONG THUC NGHIEM (EXPERIMENT ENVIRONMENT)
+====================================================
+Ngay ghi nhan      : 04/12/2026
+He dieu hanh       : Windows 11 (Build 10.0.26300)
+CPU                : 11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz
+So loi / luong     : 4 loi vat ly / 8 luong logic (Hyper-Threading)
+Cache line         : 64 bytes
+RAM                : 32 GB (31.71 GB kha dung)
+Trinh bien dich    : g++ (Rev7, Built by MSYS2 project) 16.2.0 (UCRT64)
+Co bien dich chuan : -O3 -fopenmp -std=c++17 -Wall -Wextra
+Thu vien song song : OpenMP (libgomp 16.2.0)
+Python (ve do thi) : Python 3.14.6
+====================================================
