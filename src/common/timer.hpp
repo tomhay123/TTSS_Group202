@@ -1,17 +1,18 @@
 #ifndef COMMON_TIMER_HPP
 #define COMMON_TIMER_HPP
-#include <omp.h>
+#include <chrono>
 
 class Timer {
 public:
-    Timer() : start_time_(0.0), elapsed_sec_(0.0) {}
+    Timer() : start_time_(), elapsed_sec_(0.0) {}
 
     void start() {
-        start_time_ = omp_get_wtime();
+        start_time_ = std::chrono::steady_clock::now();
     }
 
     double stop() {
-        elapsed_sec_ = omp_get_wtime() - start_time_;
+        auto end_time = std::chrono::steady_clock::now();
+        elapsed_sec_ = std::chrono::duration<double>(end_time - start_time_).count();
         return elapsed_sec_;
     }
 
@@ -24,7 +25,7 @@ public:
     }
 
 private:
-    double start_time_;
+    std::chrono::steady_clock::time_point start_time_;
     double elapsed_sec_;
 };
 #endif
