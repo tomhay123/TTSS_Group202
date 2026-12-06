@@ -1,7 +1,7 @@
 # Tính toán Song song
 
-- **A1:** Tính tích vô hướng của 2 vectơ 
-- **A2:** Histogram song song cho dữ liệu lớn
+- **Tính tích vô hướng của 2 vecto**  
+- **Histogram song song cho dữ liệu lớn**
 
 ## 1. Môi trường phát triển
 - **Hệ điều hành:** Windows 11
@@ -14,8 +14,8 @@
 .
 ├── src/
 │   ├── common/          # Timer, bộ sinh dữ liệu, đọc/ghi PGM, ghi log CSV
-│   ├── a1_dot_product/  # Bài A1: 
-│   └── a2_histogram/    # Bài A2: 
+│   ├── dot_product/     # Tích vô hướng
+│   └── histogram/       # Histogram
 ├── tests/               # Kiểm thử & kiểm tra OpenMP
 ├── scripts/             # Script build, chạy thí nghiệm
 ├── data/                # Dữ liệu
