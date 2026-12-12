@@ -33,3 +33,8 @@
   C:\msys64\ucrt64\bin\g++.exe -O3 -fopenmp tests/hello_omp.cpp -o build/hello_omp.exe
   .\build\hello_omp.exe
   ```
+
+## 4. Tài liệu tham khảo
+- Bài giảng học phần Tính toán song song (MI4364)
+- [alectois/Histogram-Parallel](https://github.com/alectois/Histogram-Parallel)
+- [MulticoreComputing/OpenMP](https://github.com/MulticoreComputing/OpenMP) 
