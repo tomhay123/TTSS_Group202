@@ -32,7 +32,16 @@
 - Prompt: check các file xem có gì có thể cải tiến
 - Kết quả: dùng chrono thay vì omp.h
 
-
+### 3
+- Thời gian: 03/12/2026
+- Người sử dụng: Huy
+- Công cụ/mô hình: Gemini 4 neon
+- Mục đích: code tạo dữ liệu mẫu
+- Prompt: gợi ý cách tạo dữ liệu mẫu lớn
+- Kết quả: Gồm hàm generate_histogram_data (4 phân phối, seed = 202) và hàm load_pgm_as_bins hỗ trợ đủ 3 định dạng (P5 8-bit, P5 16-bit dịch bit, P2 ASCII) kèm lambda read_token lọc comment.
+- Phần đã sử dụng: Bộ sinh 4 phân phôí, rút gọn bớt
+- Chỉnh sửa của nhóm: chỉ đọc định dạng 8 bit bằng ifs >> ifs.read()
+- Commit/issue liên quan: data_gen
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
