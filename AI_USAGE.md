@@ -38,10 +38,23 @@
 - Công cụ/mô hình: Gemini 4 neon
 - Mục đích: code tạo dữ liệu mẫu
 - Prompt: gợi ý cách tạo dữ liệu mẫu lớn
-- Kết quả: Gồm hàm generate_histogram_data (4 phân phối, seed = 202) và hàm load_pgm_as_bins hỗ trợ đủ 3 định dạng (P5 8-bit, P5 16-bit dịch bit, P2 ASCII) kèm lambda read_token lọc comment.
+- Kết quả: Gồm hàm generate_histogram_data (4 phân phối, seed = 202) và hàm load_pgm_as_bins hỗ trợ đủ 3 định dạng (P5 8-bit, P5 16-bit dịch bit, P2 ASCII) kèm lambda read_token lọc comment
 - Phần đã sử dụng: Bộ sinh 4 phân phôí, rút gọn bớt
 - Chỉnh sửa của nhóm: chỉ đọc định dạng 8 bit bằng ifs >> ifs.read()
 - Commit/issue liên quan: data_gen
 
+### 4
+- Thời gian: 10/12/2026
+- Người sử dụng: Huy
+- Công cụ/mô hình: Gemini 4 neon
+- Mục đích: Hỗ trợ viết script PowerShell tự động biên dịch
+- Prompt hoặc tóm tắt prompt: Tạo script `scripts/build.ps1` tự thêm đường dẫn MSYS2, biên dịch với cờ `-O3 -fopenmp -std=c++17 -Wall -Wextra` 
+- Kết quả: File `scripts/build.ps1` biên dịch 2 file `build/dot_bench.exe` và `build/hist_bench.exe`
+- Phần đã sử dụng: Toàn bộ nội dung `scripts/build.ps1`.
+- Chỉnh sửa của nhóm: Rà soát lại danh sách file nguồn khớp với cấu trúc thư mục `src/dot_product` và `src/histogram`
+- Kiểm chứng: Chạy `.\scripts\build.ps1` trên PowerShell, chạy thử 2 file `.exe` thành công
+- Commit/issue liên quan:
+
+
 ## Tuyên bố
-Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
+Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp
