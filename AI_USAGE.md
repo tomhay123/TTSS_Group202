@@ -1,17 +1,5 @@
 ## Lịch sử
 
-### mẫu
-- Thời gian:
-- Người sử dụng:
-- Công cụ/mô hình:
-- Mục đích:
-- Prompt hoặc tóm tắt prompt:
-- Kết quả:
-- Phần đã sử dụng:
-- Chỉnh sửa của nhóm:
-- Kiểm chứng:
-- Commit/issue liên quan:
-
 ### 1
 - Thời gian: 03/12/2026
 - Người sử dụng: Huy
