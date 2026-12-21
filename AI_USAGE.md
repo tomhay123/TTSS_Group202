@@ -53,8 +53,50 @@
 - Phần đã sử dụng: Toàn bộ nội dung `scripts/build.ps1`.
 - Chỉnh sửa của nhóm: Rà soát lại danh sách file nguồn khớp với cấu trúc thư mục `src/dot_product` và `src/histogram`
 - Kiểm chứng: Chạy `.\scripts\build.ps1` trên PowerShell, chạy thử 2 file `.exe` thành công
-- Commit/issue liên quan:
 
+### 5
+- Thời gian: 18/12/2026
+- Người sử dụng: Huy
+- Công cụ/mô hình: Gemini 4 neon
+- Mục đích: Hỗ trợ unit test và stress test phát hiện race condition 
+- Prompt hoặc tóm tắt prompt: Gợi ý các ca kiểm thử biên (N = 0, 1, lẻ, lớn), kiểm tra sai số dấu phẩy động cho A1 và kiểm tra khớp tuyệt đối từng bin kèm stress test đa luồng cho A2
+- Kết quả:  `tests/test_dot.cpp`, `tests/test_hist.cpp` và  `src/common/stats.hpp`, tích hợp biên dịch tự động vào `scripts/build.ps1`
+- Phần đã sử dụng: Toàn bộ các ca kiểm thử biên, kiểm thử 4 phân phối × 5 mức bin và vòng stress test 30 lần ở 8 luồng
+- Chỉnh sửa của nhóm: Rà soát lại điều kiện ngưỡng sai số tương đối (`1e-9`) cho A1 và đối chiếu khớp tuyệt đối tổng bin == N cho A2
+- Kiểm chứng: Biên dịch sạch `-Wall -Wextra` và chạy trực tiếp `build/test_dot.exe`, `build/test_hist.exe` đạt 
 
+### 6
+- Thời gian:18/12/2026
+- Người sử dụng: Huy
+- Công cụ/mô hình: Gemini 4 neon
+- Mục đích: script Python sinh ảnh mức xám định dạng PGM nhị phân (`P5` 8-bit) phục vụ dữ liệu mẫu nhỏ và đo tách biệt I/O
+- Prompt hoặc tóm tắt prompt: Viết script Python không dùng thư viện ngoài để tạo ảnh mẫu nhỏ `data/sample_small.pgm` (256x256) và tùy chọn `--large` (8000x8000) để đo thời gian I/O
+- Kết quả: File `scripts/generate_sample_pgm.py` sinh ảnh PGM `P5` hỗ trợ chế độ `mixed` và `hotspot`
+- Phần đã sử dụng: Toàn bộ script `scripts/generate_sample_pgm.py` và chạy sinh `data/sample_small.pgm`
+- Chỉnh sửa của nhóm: Kiểm tra dung lượng ảnh mẫu nhỏ đưa vào repo Git, ảnh lớn chỉ sinh cục bộ khi chạy benchmark
+- Kiểm chứng: Chạy trực tiếp `hist_bench.exe --image data/sample_small.pgm`, xác nhận đọc đúng 65,536 pixel, tách riêng `io_ms` và `verified = 1`
+
+### 7
+- Thời gian: 18/12/2026
+- Người sử dụng: Huy
+- Công cụ/mô hình: Gemini 4 neon
+- Mục đích: Hỗ trợ viết script PowerShell tự động chạy ma trận thực nghiệm lặp >=5 lần và xuất CSV chuẩn
+- Prompt hoặc tóm tắt prompt: Viết `scripts/run_bench_a1.ps1` và `scripts/run_bench_a2.ps1` chạy đủ kích thước dữ liệu, số luồng, 4 phân phối, số bin thay đổi, so sánh `OMP_SCHEDULE` và ghim lõi CPU
+- Kết quả: 2 script PowerShell tự gọi `build.ps1`, bật `OMP_PROC_BIND=true`, `OMP_PLACES=cores`, lưu kết quả thô có cột `cost_ms` vào `results/bench_a1.csv` và `results/bench_a2.csv`
+- Phần đã sử dụng: Toàn bộ khung vòng lặp benchmark và cấu hình biến môi trường OpenMP
+- Chỉnh sửa của nhóm: Điều chỉnh lại tham số truyền chế độ `--image` và phân bổ mức `fast`/`all` để không bị treo khi chạy `omp_critical` trên dữ liệu lớn
+- Kiểm chứng: Chạy smoke-test trên máy phát triển, kiểm tra định dạng từng cột CSV đầu ra khớp hoàn toàn
+
+### 8
+- Thời gian: 18/12/2026
+- Người sử dụng: Huy
+- Công cụ/mô hình: Gemini 4 neon
+- Mục đích: Hỗ trợ viết script Python tính toán thống kê (Median, Min-Max, IQR, Std, Speedup, Efficiency, Cost) và tự động vẽ biểu đồ từ CSV thật
+- Prompt hoặc tóm tắt prompt: Viết `scripts/plot_results.py` dùng `pandas` và `matplotlib` tổng hợp bảng `summary_*.csv` và xuất các biểu đồ vào `results/figures/`
+- Kết quả: Script `scripts/plot_results.py` xử lý đầy đủ 3 tệp CSV (`bench_a1.csv`, `bench_a2.csv`, `bench_a2_image.csv`)
+- Phần đã sử dụng: Khung gom nhóm thống kê và các hàm vẽ biểu đồ đường/cột
+- Chỉnh sửa của nhóm: Kiểm tra lại công thức Speedup (`t_seq_ms / median_ms`), Efficiency (`speedup / threads`) và bố cục trục log2 cho số bin
+- Kiểm chứng: Kiểm tra cú pháp bằng `python -m py_compile scripts/plot_results.py`
+ 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp
