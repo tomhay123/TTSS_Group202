@@ -47,4 +47,15 @@ Write-Host "[BUILD] Compiling build\hist_bench.exe ..."
 & g++ @CommonFlags @HistDefines @HistSources -o "build\hist_bench.exe"
 if ($LASTEXITCODE -ne 0) { throw "Failed to build hist_bench.exe" }
 
+if ((Test-Path "tests\test_dot.cpp") -and (Test-Path "src\dot_product\dot_omp_reduction.cpp")) {
+    Write-Host "[BUILD] Compiling build\test_dot.exe ..."
+    & g++ @CommonFlags "tests\test_dot.cpp" "src\dot_product\dot_seq.cpp" "src\dot_product\dot_omp_manual.cpp" "src\dot_product\dot_omp_reduction.cpp" -o "build\test_dot.exe"
+    if ($LASTEXITCODE -ne 0) { throw "Failed to build test_dot.exe" }
+}
+if ((Test-Path "tests\test_hist.cpp") -and (Test-Path "src\histogram\hist_omp_atomic.cpp") -and (Test-Path "src\histogram\hist_omp_par_reduce.cpp")) {
+    Write-Host "[BUILD] Compiling build\test_hist.exe ..."
+    & g++ @CommonFlags "tests\test_hist.cpp" "src\histogram\hist_seq.cpp" "src\histogram\hist_omp_critical.cpp" "src\histogram\hist_omp_atomic.cpp" "src\histogram\hist_omp_local.cpp" "src\histogram\hist_omp_reduction.cpp" "src\histogram\hist_omp_par_reduce.cpp" -o "build\test_hist.exe"
+    if ($LASTEXITCODE -ne 0) { throw "Failed to build test_hist.exe" }
+}
+
 Write-Host "[BUILD] All targets built cleanly"
