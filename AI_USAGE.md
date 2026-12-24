@@ -86,5 +86,19 @@
 - Chỉnh sửa của nhóm: Kiểm tra lại công thức Speedup (`t_seq_ms / median_ms`), Efficiency (`speedup / threads`) và bố cục trục log2 cho số bin
 - Kiểm chứng: Kiểm tra cú pháp bằng `python -m py_compile scripts/plot_results.py`
  
+
+### 9
+- Thời gian: 24/12/2026
+- Người sử dụng: Hoàng (PiscesTran2005)
+- Công cụ/mô hình: Google Gemini
+- Mục đích: Tạo script Python kiểm toán dữ liệu benchmark CSV, tính thống kê (Median, IQR, độ lệch chuẩn tổng thể `ddof=0`), rà soát outlier và đánh giá Định luật Amdahl
+
+- Prompt: file analyze sẽ làm gì, đưa thành 1 commit
+- Kết quả: Tệp `scripts/analyze_stats.py` tự vá in-memory trường `dynamic,<chunk>`, kiểm tra null/trùng khóa/`libgomp`/`rel_err`/`verified`, tính Median/IQR/`ddof=0`, rà soát outlier theo `1.5 × IQR` và tính trần Amdahl từ `bench_a2_image.csv`
+- Phần đã sử dụng: Toàn bộ mã nguồn `scripts/analyze_stats.py`
+- Chỉnh sửa của nhóm: Lưu riêng vào `scripts/` trên nhánh tách biệt và không sửa các tệp CSV hay script gốc của nhóm
+- Kiểm chứng: Công thức `ddof=0` và nội suy tuyến tính được thiết kế cho khớp với `src/common/stats.hpp` có sẵn của Huy; chờ chạy xác nhận trên bộ CSV chính thức tại máy cá nhân
+- Commit/issue liên quan: Commit `feat(scripts): add analyze_stats.py for CSV audit, IQR outliers and Amdahl summary` trên nhánh `feat/analyze-stats`
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp
