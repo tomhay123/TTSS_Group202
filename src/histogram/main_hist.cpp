@@ -132,7 +132,7 @@ int main(int argc, char* argv[]) {
 
     std::vector<uint64_t> ref_hist = hist_seq(data, num_bins);
     std::string sched = get_schedule_label();
-
+    if (sched.find(',') != std::string::npos) sched = "\"" + sched + "\"";
     bool run_all = (filter == "all");
     bool run_fast = (filter == "fast");
 
