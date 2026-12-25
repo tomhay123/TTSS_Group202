@@ -20,7 +20,7 @@ New-Item -ItemType Directory -Force -Path "results" | Out-Null
 # 1. Scaling across N, distributions, and thread counts (bins = 256)
 $Sizes = @(10000, 1000000, 20000000, 100000000)
 $Dists = @("uniform", "normal", "skewed", "hotspot")
-$ThreadsList = @(1, 2, 4, 6, 8)
+$ThreadsList = @(1, 2, 4, 6, 8, 12, 16)
 
 $env:OMP_PROC_BIND = "true"
 $env:OMP_PLACES = "cores"
@@ -39,7 +39,7 @@ foreach ($n in $Sizes) {
 # 2. Varying bin counts B in {4, 16, 256, 4096, 65536} at N = 20,000,000
 foreach ($b in @(4, 16, 4096, 65536)) {
     foreach ($d in @("uniform", "skewed")) {
-        foreach ($t in @(1, 4, 8)) {
+        foreach ($t in @(1, 4, 8, 16)) {
             Write-Host "[BENCH A2 - Bins] N=20000000, Bins=$b, Dist=$d, Threads=$t ..."
             & ".\build\hist_bench.exe" 20000000 $b $d $t $Runs --method fast | Add-Content -Encoding UTF8 $OutCsv
             if ($LASTEXITCODE -ne 0) { throw "hist_bench failed at Bins=$b" }
@@ -50,7 +50,7 @@ foreach ($b in @(4, 16, 4096, 65536)) {
 # 3. OpenMP schedule comparison (static vs dynamic vs guided) at N = 20,000,000, Bins = 256
 foreach ($sched in @("dynamic,4096", "guided")) {
     $env:OMP_SCHEDULE = $sched
-    foreach ($t in @(4, 8)) {
+    foreach ($t in @(6, 12, 16)) {
         Write-Host "[BENCH A2 - Schedule] Sched=$sched, Threads=$t ..."
         & ".\build\hist_bench.exe" 20000000 256 "uniform" $t $Runs --method omp_local_padded | Add-Content -Encoding UTF8 $OutCsv
         & ".\build\hist_bench.exe" 20000000 256 "uniform" $t $Runs --method omp_reduction | Add-Content -Encoding UTF8 $OutCsv
@@ -64,7 +64,7 @@ $env:OMP_SCHEDULE = "static"
 foreach ($img in @("data\sample_large.pgm", "data\sample_small.pgm")) {
     if (Test-Path $img) {
         "method,n,num_bins,dist,threads,schedule,run,init_ms,io_ms,compute_ms,total_ms,cost_ms,verified" | Set-Content -Encoding UTF8 $OutImgCsv
-        foreach ($t in @(1, 2, 4, 8)) {
+        foreach ($t in @(1, 4, 8, 16)) {
             Write-Host "[BENCH A2 - Image] Image=$img, Threads=$t ..."
             & ".\build\hist_bench.exe" --image $img 0 256 "pgm" $t $Runs --method fast | Add-Content -Encoding UTF8 $OutImgCsv
         }

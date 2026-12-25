@@ -15,7 +15,7 @@ if (Test-Path "C:\msys64\ucrt64\bin") {
 New-Item -ItemType Directory -Force -Path "results" | Out-Null
 
 $Sizes = @(10000, 1000000, 20000000, 100000000)
-$ThreadsList = @(1, 2, 4, 6, 8)
+$ThreadsList = @(1, 2, 4, 6, 8, 12, 16)
 
 "method,n,threads,schedule,run,init_ms,compute_ms,cost_ms,result,abs_err,rel_err" | Set-Content -Encoding UTF8 $OutCsv
 
